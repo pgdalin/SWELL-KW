@@ -26,7 +26,7 @@ def load_ulog(path: Path) -> pd.DataFrame:
 
 def load_facereader(path: Path) -> pd.DataFrame:
 
-    data = pd.read_csv(path, encoding="utf-8", sep=";", decimal=",", na_values=[999])
+    data = pd.read_csv(path, encoding="utf-8", sep=";", decimal=",", na_values=["999"])
     data = _drop_unused_cols(data)
 
     return data

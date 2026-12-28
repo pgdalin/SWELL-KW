@@ -1,0 +1,26 @@
+data:
+  path: "./data/raw/0_SWELL/3 - Feature dataset/per sensor/"
+  group_col: "PP"
+  target_col: "Condition"
+  target_classes: ["N", "I", "T"]
+  meta_cols: ["PP", "Blok", "Condition", "timestamp"]
+
+  # liste des 3 classes retenues (en excluant "R")
+  # liste des colonnes métadonnées à retirer de X
+
+splitting:
+  strategy: "loso"
+  n_splits: null # devient None en Python
+
+models:
+  dummy:
+    strategy: "prior"
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    class_weight: "balanced"
+    random_state: 42
+    # hyperparamètres utiles : C, max_iter, class_weight, random_state
+
+output:
+  dir: "./artifacts/baseline" # dossier artifacts/baseline

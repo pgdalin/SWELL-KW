@@ -1,5 +1,3 @@
-
-
 from typing import Any
 
 import numpy as np
@@ -33,9 +31,7 @@ def test_build_baseline_pipeline() -> None:
         ]
     )
 
-
     y = np.array(["N", "I", "T", "T"])
-
 
     for name, pipe in pipelines.items():
         assert isinstance(pipe, Pipeline)
@@ -63,29 +59,23 @@ def test_build_baseline_pipeline() -> None:
             imputer = pipe.named_steps["imputer"]
             assert np.allclose(imputer.statistics_, np.nanmedian(X, axis=0))
 
+
 # Decorator to test several cases at once.
 
-@pytest.mark.parametrize(
-          "models_cfg",
-          [
-               {"logistic_regression": {
-                    "C": 0.5
-               }},
-               {"dummy": {
-                    "strategy": "most_frequent"
-               }},
-               {}
-          ]
-)
 
-def test_build_baseline_pipeline_raise_value_error(models_cfg: dict[str, dict[str, Any]]) -> None:
+@pytest.mark.parametrize(
+    "models_cfg",
+    [{"logistic_regression": {"C": 0.5}}, {"dummy": {"strategy": "most_frequent"}}, {}],
+)
+def test_build_baseline_pipeline_raise_value_error(
+    models_cfg: dict[str, dict[str, Any]],
+) -> None:
 
     with pytest.raises(ValueError):
         build_baseline_pipelines(models_cfg=models_cfg)
 
     with pytest.raises(ValueError):
-            build_baseline_pipelines(models_cfg=models_cfg)
+        build_baseline_pipelines(models_cfg=models_cfg)
 
     with pytest.raises(ValueError):
-            build_baseline_pipelines(models_cfg=models_cfg)
-
+        build_baseline_pipelines(models_cfg=models_cfg)
